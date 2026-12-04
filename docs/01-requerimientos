@@ -1,0 +1,32 @@
+# Requerimientos — Agencia de viajes
+
+Sistema de gestión para **Viajes Aventura**: administración de destinos, paquetes turísticos y reservas de clientes.
+
+## Requerimientos funcionales
+
+| ID | Módulo | Descripción | Prioridad | Criterio de aceptación |
+|---|---|---|---|---|
+| RF-01 | Destinos | El sistema debe permitir registrar un nuevo destino turístico. | Alta | Al guardar un destino con nombre, país y costo, este aparece en el listado de destinos. |
+| RF-02 | Destinos | El sistema debe permitir modificar la información de un destino. | Alta | Al cambiar el costo de un destino, el listado muestra el costo nuevo y no el anterior. |
+| RF-03 | Destinos | El sistema debe permitir eliminar un destino existente. | Media | Tras confirmar la eliminación, el destino ya no aparece en el listado. |
+| RF-04 | Destinos | El sistema debe permitir listar los destinos disponibles. | Alta | El listado muestra todos los destinos registrados con su nombre, país y costo. |
+| RF-05 | Paquetes | El sistema debe permitir crear un paquete turístico combinando múltiples destinos. | Alta | Un paquete creado con 3 destinos muestra esos 3 destinos al consultarlo. Si se intenta crear con menos de 2 destinos, el sistema lo rechaza. |
+| RF-06 | Paquetes | El sistema debe permitir definir las fechas de un paquete turístico. | Alta | El paquete guarda fecha de inicio y fecha de término. Si la fecha de término es anterior a la de inicio, el sistema muestra un error y no guarda. |
+| RF-07 | Paquetes | El sistema debe permitir definir el costo asociado a un paquete turístico. | Alta | El costo ingresado queda guardado en el paquete. Un costo negativo es rechazado. |
+| RF-08 | Paquetes | El sistema debe permitir consultar la disponibilidad de los paquetes. | Alta | Los paquetes con fecha de inicio futura se muestran como "Disponible"; los que ya comenzaron se muestran como "No disponible". |
+| RF-09 | Paquetes | El sistema debe calcular el costo de un paquete en base a los destinos seleccionados. | Alta | Un paquete con destinos de $100.000 y $150.000 muestra un costo de $250.000. |
+| RF-10 | Reservas | El sistema debe permitir que un usuario se registre. | Alta | Después de registrarse con correo y contraseña, el usuario puede iniciar sesión con esos datos. Si el correo ya existe, el registro se rechaza. |
+| RF-11 | Reservas | El sistema debe permitir que un usuario se autentique. | Alta | Con credenciales correctas el usuario entra al sistema; con credenciales incorrectas se muestra "Credenciales inválidas" y no entra. |
+| RF-12 | Reservas | El sistema debe permitir realizar la reserva de un paquete turístico. | Alta | Al confirmar, la reserva queda registrada con usuario, paquete y fecha de reserva, y aparece en el historial del usuario. |
+| RF-13 | Reservas | El sistema debe permitir consultar el historial de reservas. | Alta | El usuario ve solo sus propias reservas, ordenadas de la más reciente a la más antigua. |
+| RF-14 | Sistema | El sistema debe validar los datos ingresados por el usuario. | Alta | Campos obligatorios vacíos, texto en campos numéricos o fechas con formato inválido muestran un mensaje de error; no se guarda nada y el programa no se cierra. |
+
+## Requerimientos no funcionales
+
+| ID | Atributo | Especificación | Prioridad | Cómo se verifica |
+|---|---|---|---|---|
+| RNF-01 | Seguridad | La autenticación de usuarios se implementa con una librería oficial de PyPI (`bcrypt`) para verificar contraseñas. | Alta | Solo un usuario con correo y contraseña válidos puede reservar o ver su historial; sin iniciar sesión esas opciones no están disponibles. |
+| RNF-02 | Seguridad | Las contraseñas de los usuarios se almacenan como hash, nunca en texto plano. | Alta | Revisar la tabla de usuarios: el campo contraseña contiene un hash (empieza con `$2b$`) y no la contraseña original. |
+| RNF-03 | Seguridad | Las credenciales de conexión a la base de datos se guardan en un archivo `.env` que no se sube al repositorio. | Alta | En el código no hay usuario ni contraseña de la BD escritos. El archivo `.env` está en `.gitignore` y no aparece en GitHub. |
+| RNF-04 | Persistencia | Las reservas se almacenan en una base de datos. | Alta | Realizar una reserva, cerrar el programa y volver a abrirlo: la reserva sigue apareciendo en el historial. |
+| RNF-05 | Arquitectura | El sistema se desarrolla en Python con programación orientada a objetos, respetando el diagrama de clases UML. | Alta | Cada clase del diagrama UML existe en el código con sus atributos y métodos principales. |
