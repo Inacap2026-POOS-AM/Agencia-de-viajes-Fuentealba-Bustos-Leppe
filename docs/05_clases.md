@@ -94,5 +94,5 @@ classDiagram
 | Usuario, Vendedor, Administrador | RF-01, RF-02, actores del paso 2 |
 | Destino | RF-07 |
 | Paquete, Servicio | RF-08, RF-09 |
-| Reserva, EstadoReserva | RF-10 a RF-13 |
+| Reserva, EstadoReserva | RF-10 a RF-13, RF-15 |
 | Pago | RF-14 |
