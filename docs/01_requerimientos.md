@@ -1,4 +1,4 @@
-# Requerimientos — Agencias de viajes
+# Requerimientos — Agencia de viajes
 
 ## Requerimientos funcionales
 | ID | Módulo | Descripción | Prioridad | Criterio de aceptación |
