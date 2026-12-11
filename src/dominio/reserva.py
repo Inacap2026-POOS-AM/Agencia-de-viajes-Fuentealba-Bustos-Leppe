@@ -1,56 +1,51 @@
-"""Repositorio de reservas (HU-07 y HU-08).
-
-Necesita src/conexion.py (#9) y las tablas cliente y paquete (#12 y #13).
-Todas las consultas usan ? para los datos (RNF-03).
-"""
+"""Clase Reserva y sus estados (HU-07, docs/05_clases.md)."""
 
 from datetime import date
+from enum import Enum
 
-from src.conexion import conectar
-from src.dominio.cliente import normalizar_rut
+from src.dominio.cliente import Cliente
 
 
-class ReservaRepositorio:
-    def reservar(self, rut_cliente: str, paquete_id: int, vendedor_id: int) -> None:
-        """Descuenta un cupo y guarda la reserva en UNA sola transacción:
-        o pasan las dos cosas, o no pasa ninguna (RNF-05)."""
-        conexion = conectar()
-        try:
-            with conexion:  # si algo falla adentro, se deshace todo (rollback)
-                # 1. Buscar al cliente por su RUT.
-                fila = conexion.execute(
-                    "SELECT id FROM cliente WHERE rut = ?", (normalizar_rut(rut_cliente),)
-                ).fetchone()
-                if fila is None:
-                    raise ValueError("No existe un cliente con ese RUT.")
+class EstadoReserva(Enum):
+    PENDIENTE = "PENDIENTE"
+    PAGADA = "PAGADA"
+    CANCELADA = "CANCELADA"
 
-                # 2. Descontar un cupo, SOLO si queda alguno.
-                cursor = conexion.execute(
-                    "UPDATE paquete SET cupos = cupos - 1 WHERE id = ? AND cupos > 0",
-                    (paquete_id,),
-                )
-                if cursor.rowcount == 0:
-                    raise ValueError("No quedan cupos para este paquete.")
 
-                # 3. Guardar la reserva.
-                conexion.execute(
-                    "INSERT INTO reserva (cliente_id, paquete_id, vendedor_id, fecha, estado) "
-                    "VALUES (?, ?, ?, ?, 'PENDIENTE')",
-                    (fila["id"], paquete_id, vendedor_id, date.today().isoformat()),
-                )
-        finally:
-            conexion.close()
+class Reserva:
+    def __init__(self, cliente: Cliente, paquete: "Paquete", fecha: date | None = None,
+                 estado: EstadoReserva = EstadoReserva.PENDIENTE):
+        if cliente is None:
+            raise ValueError("Falta el campo: cliente")
+        if paquete is None:
+            raise ValueError("Falta el campo: paquete")
+        self._cliente = cliente
+        self._paquete = paquete
+        self._fecha = fecha or date.today()   # si no se indica, es hoy
+        self._estado = estado                 # toda reserva nueva parte PENDIENTE
 
-    def historial(self) -> list:
-        """Todas las reservas, de la más nueva a la más antigua."""
-        conexion = conectar()
-        try:
-            return conexion.execute(
-                "SELECT r.id, r.fecha, r.estado, c.rut, c.nombre AS cliente, p.nombre AS paquete "
-                "FROM reserva r "
-                "JOIN cliente c ON c.id = r.cliente_id "
-                "JOIN paquete p ON p.id = r.paquete_id "
-                "ORDER BY r.fecha DESC, r.id DESC"
-            ).fetchall()
-        finally:
-            conexion.close()
+    @property
+    def cliente(self) -> Cliente:
+        return self._cliente
+
+    @property
+    def paquete(self) -> "Paquete":
+        return self._paquete
+
+    @property
+    def fecha(self) -> date:
+        return self._fecha
+
+    @property
+    def estado(self) -> EstadoReserva:
+        return self._estado
+
+    def cancelar(self) -> None:
+        if self._estado == EstadoReserva.CANCELADA:
+            raise ValueError("La reserva ya está cancelada.")
+        self._estado = EstadoReserva.CANCELADA
+
+    def marcar_pagada(self) -> None:
+        if self._estado != EstadoReserva.PENDIENTE:
+            raise ValueError("Solo se puede pagar una reserva pendiente.")
+        self._estado = EstadoReserva.PAGADA
