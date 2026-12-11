@@ -23,22 +23,19 @@ erDiagram
     int id PK
     string nombre
     string pais
+    string descripcion
+    decimal precio
   }
   PAQUETE {
     int id PK
-    int destino_id FK
-    decimal precio
-    date fecha_salida
+    string nombre
+    date fecha_inicio
+    date fecha_termino
     int cupos
   }
-  SERVICIO {
-    int id PK
-    string tipo
-    string descripcion
-  }
-  PAQUETE_SERVICIO {
+  PAQUETE_DESTINO {
     int paquete_id PK, FK
-    int servicio_id PK, FK
+    int destino_id PK, FK
   }
   RESERVA {
     int id PK
@@ -55,9 +52,8 @@ erDiagram
     date fecha
   }
 
-  DESTINO ||--o{ PAQUETE : tiene
-  PAQUETE ||--|{ PAQUETE_SERVICIO : incluye
-  SERVICIO ||--o{ PAQUETE_SERVICIO : aparece
+  PAQUETE ||--|{ PAQUETE_DESTINO : incluye
+  DESTINO ||--o{ PAQUETE_DESTINO : aparece
   CLIENTE ||--o{ RESERVA : realiza
   USUARIO ||--o{ RESERVA : registra
   PAQUETE ||--o{ RESERVA : "se reserva en"
@@ -70,16 +66,15 @@ erDiagram
 | Persona (abstracta) | — | No tiene tabla propia; sus atributos se copian en `CLIENTE` y `USUARIO` |
 | Cliente | CLIENTE | `rut` es único para impedir duplicados (RF-06) |
 | Usuario, Vendedor, Administrador | USUARIO | Una sola tabla; la columna `rol` indica la subclase |
-| Destino | DESTINO | Relación 1:N con `PAQUETE` mediante `destino_id` |
-| Paquete | PAQUETE | `cupos` se descuenta al reservar y se libera al cancelar |
-| Servicio | SERVICIO | — |
-| Agregación Paquete–Servicio (N:M) | PAQUETE_SERVICIO | Tabla intermedia con llave primaria compuesta |
+| Destino | DESTINO | — |
+| Paquete | PAQUETE | `cupos` se descuenta al reservar y se libera al cancelar. El precio no se guarda: se calcula sumando los precios de sus destinos |
+| Agregación Paquete–Destino (N:M) | PAQUETE_DESTINO | Tabla intermedia con llave primaria compuesta |
 | Reserva | RESERVA | FK a cliente, paquete y vendedor (`USUARIO`) |
 | EstadoReserva (enum) | — | Columna `estado` en `RESERVA` |
 | Pago (composición) | PAGO | `reserva_id` es único: una reserva tiene como máximo un pago |
 
 ## Reglas
-- Todas las tablas tienen llave primaria `id`, salvo `PAQUETE_SERVICIO`, que usa llave compuesta.
+- Todas las tablas tienen llave primaria `id`, salvo `PAQUETE_DESTINO`, que usa llave compuesta.
 - Las relaciones se implementan con llaves foráneas (FK).
-- La relación N:M entre `PAQUETE` y `SERVICIO` usa la tabla intermedia `PAQUETE_SERVICIO`.
-- Las contraseñas se guardan solo como hash en `USUARIO.password_hash` (RNF-01).
+- La relación N:M entre `PAQUETE` y `DESTINO` usa la tabla intermedia `PAQUETE_DESTINO`: un paquete tiene uno o más destinos y un destino puede estar en varios paquetes.
+- Las contraseñas se guardan solo como hash en `USUARIO.password_hash`, usando bcrypt (RNF-01).

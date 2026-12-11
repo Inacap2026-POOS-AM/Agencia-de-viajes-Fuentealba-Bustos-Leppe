@@ -25,6 +25,9 @@ flowchart LR
     CU11(["CU-11 Consultar reservas de cliente"])
     CU12(["CU-12 Registrar pago"])
     CU13(["CU-13 Generar reporte de reservas"])
+    CU14(["CU-14 Listar destinos"])
+    CU15(["CU-15 Editar destino"])
+    CU16(["CU-16 Eliminar destino"])
   end
   A1 --- CU1
   A1 --- CU2
@@ -41,6 +44,9 @@ flowchart LR
   A2 --- CU6
   A2 --- CU7
   A2 --- CU13
+  A2 --- CU14
+  A2 --- CU15
+  A2 --- CU16
 ```
 
 ## Trazabilidad
@@ -59,3 +65,6 @@ flowchart LR
 | CU-11 Consultar reservas de cliente | Vendedor | RF-13 |
 | CU-12 Registrar pago | Vendedor | RF-14 |
 | CU-13 Generar reporte de reservas | Administrador | RF-15 |
+| CU-14 Listar destinos | Administrador | RF-16 |
+| CU-15 Editar destino | Administrador | RF-17 |
+| CU-16 Eliminar destino | Administrador | RF-18 |
