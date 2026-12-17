@@ -30,9 +30,18 @@ class Persona(ABC):
     def nombre(self) -> str:
         return self._nombre
 
+    @nombre.setter
+    def nombre(self, valor: str) -> None:
+        # Al modificar también se valida (HU-11): no se puede dejar vacío.
+        self._nombre = self._obligatorio(valor, "nombre")
+
     @property
     def correo(self) -> str:
         return self._correo
+
+    @correo.setter
+    def correo(self, valor: str) -> None:
+        self._correo = self._obligatorio(valor, "correo")
 
     @abstractmethod
     def mostrar_rol(self) -> str:
