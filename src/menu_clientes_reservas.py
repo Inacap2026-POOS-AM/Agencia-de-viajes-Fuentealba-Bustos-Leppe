@@ -66,6 +66,19 @@ def listar_clientes():
 
 
 @_seguro
+def buscar_cliente():
+    """HU-12. Acepta el RUT con o sin puntos (buscar_por_rut lo normaliza)."""
+    rut = _pedir("RUT del cliente")
+    if not rut:
+        raise ValueError("Falta el campo: RUT")
+    cliente = clientes.buscar_por_rut(rut)
+    if cliente is None:
+        print("Cliente no encontrado")
+    else:
+        print(f"Cliente: {cliente}")
+
+
+@_seguro
 def modificar_cliente():
     """HU-11. El RUT no se modifica."""
     cliente = clientes.buscar_por_rut(_pedir("RUT del cliente"))
