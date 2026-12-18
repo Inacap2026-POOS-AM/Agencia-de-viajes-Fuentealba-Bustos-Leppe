@@ -48,7 +48,7 @@ def _seguro(funcion):
 # ------------------------------------------------------------ destinos (#11)
 @_seguro
 def agregar_destino():
-    destino = Destino(_pedir("Nombre"), _pedir("País"), _pedir("Descripción"), _pedir("Precio"))
+    destino = Destino(_pedir("Nombre del destino"), _pedir("País"), _pedir("Descripción"), _pedir("Precio"))
     destinos.crear(destino)
     print(f"Destino guardado: {destino}")
 
