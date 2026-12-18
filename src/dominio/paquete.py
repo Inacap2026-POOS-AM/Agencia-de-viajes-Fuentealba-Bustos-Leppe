@@ -80,9 +80,13 @@ class Paquete:
             raise ValueError(f"El destino {destino.nombre} ya está en el paquete.")
         self._destinos.append(destino)
 
-    def calcular_precio(self) -> int:
-        """Suma de los precios de sus destinos (en el issue: calcular_costo)."""
+    def calcular_costo(self) -> int:
+        """Suma de los precios de sus destinos (Paso 13). Nadie lo escribe a mano."""
         return sum(destino.precio for destino in self._destinos)
+
+    def calcular_precio(self) -> int:
+        """Mismo valor, con el nombre del diagrama de clases (docs/05_clases.md)."""
+        return self.calcular_costo()
 
     def hay_cupos(self) -> bool:
         return self._cupos > 0
@@ -110,5 +114,5 @@ class Paquete:
         nombres = ", ".join(d.nombre for d in self._destinos) or "sin destinos"
         estado = "" if self.hay_cupos() else " (SIN CUPOS, no se puede vender)"
         return (f"[{self.id}] {self.nombre} | {self.fecha_inicio:%d-%m-%Y} al "
-                f"{self.fecha_termino:%d-%m-%Y} | {formato_pesos(self.calcular_precio())} | "
+                f"{self.fecha_termino:%d-%m-%Y} | {formato_pesos(self.calcular_costo())} | "
                 f"cupos: {self.cupos}{estado} | destinos: {nombres}")
