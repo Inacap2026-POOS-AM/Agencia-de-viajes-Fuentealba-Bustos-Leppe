@@ -79,6 +79,16 @@ class ReservaRepositorio:
         """Historial: todas las reservas, de la más nueva a la más antigua."""
         return self._consultar("SELECT * FROM reserva ORDER BY fecha DESC, id DESC", ())
 
+    def listar_por_fechas(self, desde: date, hasta: date) -> list[Reserva]:
+        """HU-15: solo las reservas creadas entre las dos fechas (ambas incluidas).
+        Las fechas se guardan como AAAA-MM-DD, así que se comparan bien como texto."""
+        if hasta < desde:
+            raise ValueError("La fecha final no puede ser anterior a la fecha inicial.")
+        return self._consultar(
+            "SELECT * FROM reserva WHERE fecha BETWEEN ? AND ? ORDER BY fecha, id",
+            (desde.isoformat(), hasta.isoformat()),
+        )
+
     def buscar_por_id(self, id_reserva: int) -> Reserva | None:
         lista = self._consultar("SELECT * FROM reserva WHERE id = ?", (id_reserva,))
         return lista[0] if lista else None
