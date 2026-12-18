@@ -7,10 +7,12 @@ from getpass import getpass
 
 from src.conexion import crear_tablas
 from src.dominio.usuario import Administrador, Vendedor
-from src.menu_clientes_reservas import (cancelar_reserva, crear_reserva, listar_clientes,
-                                        listar_reservas, modificar_cliente, registrar_cliente)
+from src.menu_clientes_reservas import (buscar_cliente, cancelar_reserva, crear_reserva,
+                                        listar_clientes, listar_reservas, modificar_cliente,
+                                        registrar_cliente)
 from src.menu_destinos import (agregar_destino, crear_paquete, editar_destino, eliminar_destino,
                                listar_destinos, listar_paquetes, listar_paquetes_disponibles)
+from src.menu_pagos_reportes import registrar_pago, reservas_por_fechas
 from src.repositorios.usuario_repo import UsuarioRepositorio
 from src.seguridad.claves import crear_hash
 from src.seguridad.sesion import crear_admin_inicial, iniciar_sesion
@@ -50,11 +52,13 @@ def menu_vendedor(usuario):
     mostrar_menu(f"MENÚ VENDEDOR - {usuario.nombre}", {
         "1": ("Registrar cliente", registrar_cliente),
         "2": ("Listar clientes", listar_clientes),
-        "3": ("Modificar cliente", modificar_cliente),
-        "4": ("Ver paquetes disponibles", listar_paquetes_disponibles),
-        "5": ("Crear reserva", lambda: crear_reserva(usuario.id)),
-        "6": ("Cancelar reserva", cancelar_reserva),
-        "7": ("Historial de reservas", listar_reservas),
+        "3": ("Buscar cliente por RUT", buscar_cliente),
+        "4": ("Modificar cliente", modificar_cliente),
+        "5": ("Ver paquetes disponibles", listar_paquetes_disponibles),
+        "6": ("Crear reserva", lambda: crear_reserva(usuario.id)),
+        "7": ("Cancelar reserva", cancelar_reserva),
+        "8": ("Registrar pago de una reserva", registrar_pago),
+        "9": ("Historial de reservas", listar_reservas),
     })
 
 
@@ -68,10 +72,13 @@ def menu_administrador(usuario):
         "6": ("Listar paquetes", listar_paquetes),
         "7": ("Registrar cliente", registrar_cliente),
         "8": ("Listar clientes", listar_clientes),
-        "9": ("Crear reserva", lambda: crear_reserva(usuario.id)),
-        "10": ("Cancelar reserva", cancelar_reserva),
-        "11": ("Historial de reservas", listar_reservas),
-        "12": ("Crear cuenta de vendedor", crear_vendedor),
+        "9": ("Buscar cliente por RUT", buscar_cliente),
+        "10": ("Crear reserva", lambda: crear_reserva(usuario.id)),
+        "11": ("Cancelar reserva", cancelar_reserva),
+        "12": ("Registrar pago de una reserva", registrar_pago),
+        "13": ("Historial de reservas", listar_reservas),
+        "14": ("Reservas por rango de fechas", reservas_por_fechas),
+        "15": ("Crear cuenta de vendedor", crear_vendedor),
     })
 
 
